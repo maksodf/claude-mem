@@ -243,7 +243,26 @@ After install, `~/.claude/plugins/known_marketplaces.json` contains:
 
 If you are running a **fork** and intend your own changes to survive, this
 matters: auto-update pulls from `thedotmack/claude-mem` and will replace the
-installed plugin with upstream's build. Two options:
+installed plugin with upstream's build.
+
+**This is not hypothetical — it was observed during validation.** A fork built
+and installed at 13.15.2 was silently replaced by upstream 13.15.3 roughly four
+minutes later, with no prompt and no restart:
+
+```jsonc
+// ~/.claude/plugins/installed_plugins.json, minutes after installing 13.15.2
+{
+  "installPath": ".../cache/thedotmack/claude-mem/13.15.3",
+  "version":     "13.15.3",
+  "installedAt": "2026-08-24T11:24:52.750Z",   // our fork build
+  "lastUpdated": "2026-08-24T11:28:57.442Z",   // upstream overwrote it
+  "gitCommitSha": "e2d1df569a8f04075d40e92461128ece7cf04c82"
+}
+```
+
+The running worker reported `Version: 13.15.3` under a new PID. Both versions
+remain in `~/.claude/plugins/cache/thedotmack/claude-mem/`, but the *active* one
+is upstream's. Two options:
 
 - **Keep upstream and treat the fork as source-only** — leave it alone. This is
   right if you are not modifying plugin behavior.
